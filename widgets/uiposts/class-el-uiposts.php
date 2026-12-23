@@ -80,7 +80,7 @@ if ( ! class_exists( 'UIPro_El_UIPosts' ) ) {
             $uk_card_body   = $card_size != 'none' ? ' uk-card-body' : '';
 
             //Title
-            $heading_selector = (isset($instance['title_tag']) && $instance['title_tag']) ? $instance['title_tag'] : 'h3';
+            $heading_selector = (isset($instance['title_tag']) && $instance['title_tag']) ? $instance['title_tag'] : 'h3'; $heading_selector = \UIPro_Helper::sanitize_html_tag($heading_selector);
             $title_heading_style    = (isset($instance['title_heading_style']) && $instance['title_heading_style']) ? ' uk-'. $instance['title_heading_style'] : '';
             $title_margin   = (isset($instance['title_margin']) && $instance['title_margin']) ? ' uk-margin-'. $instance['title_margin'] .'-bottom' : ' uk-margin-bottom';
 

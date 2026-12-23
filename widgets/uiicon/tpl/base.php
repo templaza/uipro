@@ -43,7 +43,7 @@ if (count($icons)) {
 			}
 		}
 		$output     .=  '<div class="elementor-repeater-item-'. $item['_id'] . ($hover_animation ? ' uk-animation-toggle' : '') .'">';
-		$output     .=  '<a href="'.$link['url'].'" class="'.$class.'"'.$attribs.'>' . $icon . '</a>';
+		$output     .=  '<a href="'.esc_url($link['url']).'" class="'.$class.'"'.$attribs.'>' . $icon . '</a>';
 		$output     .=  '</div>';
 	}
 	if ($icons > 1) $output .= '</div>';

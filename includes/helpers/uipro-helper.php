@@ -61,6 +61,31 @@ class UIPro_Helper{
     }
 
     /**
+     * Make a value safe to use as an HTML tag name.
+     *
+     * Widget templates build tags from settings such as "title_tag". Those
+     * settings can also arrive through the public AJAX payloads, so only
+     * the leading run of letters and digits is kept and tags that can run code are refused.
+     * Values some templates use as markers ("lead", "meta") are kept as is.
+     *
+     * @param mixed  $tag
+     * @param string $default
+     *
+     * @return string
+     */
+    public static function sanitize_html_tag( $tag, $default = 'div' ) {
+        $tag = ( is_string( $tag ) && preg_match( '/^[a-zA-Z][a-zA-Z0-9]*/', trim( $tag ), $match ) ) ? strtolower( $match[0] ) : '';
+
+        $blocked = array( 'script', 'style', 'iframe', 'object', 'embed', 'link', 'base', 'form', 'svg', 'math', 'template', 'noscript' );
+
+        if ( '' === $tag || in_array( $tag, $blocked, true ) ) {
+            return $default;
+        }
+
+        return $tag;
+    }
+
+    /**
      * Sanitize the "page" value used for AJAX pagination.
      *
      * @param mixed $page

@@ -11,7 +11,7 @@ $card_size_cls  = $card_size ? ' uk-card-'.$card_size : '';
 $uk_card_body   = $card_size != 'none' ? ' uk-card-body uk-inline' : '';
 
 //Title
-$heading_selector = (isset($instance['title_tag']) && $instance['title_tag']) ? $instance['title_tag'] : 'h3';
+$heading_selector = (isset($instance['title_tag']) && $instance['title_tag']) ? $instance['title_tag'] : 'h3'; $heading_selector = \UIPro_Helper::sanitize_html_tag($heading_selector);
 $title_heading_style    = (isset($instance['title_heading_style']) && $instance['title_heading_style']) ? ' uk-'. $instance['title_heading_style'] : '';
 $title_margin   = (isset($instance['title_margin']) && $instance['title_margin']) ? ' uk-margin-'. $instance['title_margin'] .'-bottom' : ' uk-margin-bottom';
 

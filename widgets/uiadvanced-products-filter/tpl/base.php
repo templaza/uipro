@@ -20,7 +20,7 @@ $enable_ajax_update_url = filter_var($enable_ajax_update_url, FILTER_VALIDATE_BO
 
 $general_styles = \UIPro_Elementor_Helper::get_general_styles($instance);
 $title          =   isset($instance['title']) ? $instance['title'] : '';
-$title_tag      =   isset($instance['title_tag']) ? $instance['title_tag'] : 'h3';
+$title_tag      =   isset($instance['title_tag']) ? $instance['title_tag'] : 'h3'; $title_tag = \UIPro_Helper::sanitize_html_tag($title_tag);
 $title_display  =   isset($instance['title_display']) ? $instance['title_display'] : 'uk-display-block';
 $submit_text    =   isset($instance['uiap_submit_text']) ? $instance['uiap_submit_text'] : esc_html__('Search', 'uipro');
 $submit_icon    =   isset($instance['uiap_submit_icon']) ? $instance['uiap_submit_icon'] : '';

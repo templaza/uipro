@@ -57,7 +57,7 @@ if (count($buttons)) {
 			}
 		}
 		$output     .=  '<div class="elementor-repeater-item-'. $button['_id'] .'">';
-		$output     .=  '<a href="'.$link['url'].'" class="'.$class.$cls.$font_weight.'"'.$attribs.'>' . $icon_left . $button['text'] . $icon_right . '</a>';
+		$output     .=  '<a href="'.esc_url($link['url']).'" class="'.$class.$cls.$font_weight.'"'.$attribs.'>' . $icon_left . $button['text'] . $icon_right . '</a>';
 		$output     .=  '</div>';
 	}
 	if ($buttons > 1) $output .= '</div>';

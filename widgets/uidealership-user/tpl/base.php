@@ -1,7 +1,7 @@
 <?php
 $_is_elementor  = (isset($args['page_builder']) && $args['page_builder'] == 'elementor')?true:false;
 $name          = isset($instance['name']) ? $instance['name'] : '';
-$name_tag      = isset($instance['name_tag']) ? $instance['name_tag'] : 'h3';
+$name_tag      = isset($instance['name_tag']) ? $instance['name_tag'] : 'h3'; $name_tag = \UIPro_Helper::sanitize_html_tag($name_tag);
 $name_style    = isset($instance['name_heading_style']) && $instance['name_heading_style'] ? ' uk-'. $instance['name_heading_style'] : '';
 $name_position = isset($instance['name_position']) && $instance['name_position'] ? $instance['name_position'] : 'after';
 $text           = isset($instance['text']) && $instance['text'] ? $instance['text'] : '';
@@ -27,7 +27,7 @@ $imgclass         =  $flash_effect ? ' ui-image-flash-effect uk-position-relativ
 $user_product_number          = isset($instance['user_product_number']) ? $instance['user_product_number'] : '';
 $product_label          = isset($instance['product_label']) ? $instance['product_label'] : '';
 $product_label_regular          = isset($instance['product_label_regular']) ? $instance['product_label_regular'] : '';
-$product_number_tag      = isset($instance['product_number_tag']) ? $instance['product_number_tag'] : 'meta';
+$product_number_tag      = isset($instance['product_number_tag']) ? $instance['product_number_tag'] : 'meta'; $product_number_tag = \UIPro_Helper::sanitize_html_tag($product_number_tag);
 $product_number_style    = '';
 if ($product_number_tag == 'lead' || $product_number_tag == 'meta') {
 	$product_number_style  .=  ' uk-text-'.$product_number_tag;
@@ -36,7 +36,7 @@ if ($product_number_tag == 'lead' || $product_number_tag == 'meta') {
 
 //Email
 $show_email          = isset($instance['user_email']) ? $instance['user_email'] : '';
-$email_tag      = isset($instance['email_tag']) ? $instance['email_tag'] : 'meta';
+$email_tag      = isset($instance['email_tag']) ? $instance['email_tag'] : 'meta'; $email_tag = \UIPro_Helper::sanitize_html_tag($email_tag);
 $email_style    = '';
 if ($email_tag == 'lead' || $email_tag == 'meta') {
 	$email_style  .=  ' uk-text-'.$email_tag;

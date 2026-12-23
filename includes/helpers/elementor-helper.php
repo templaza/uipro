@@ -258,9 +258,12 @@ class UIPro_Elementor_Helper{
 		if (isset($link['custom_attributes']) && $link['custom_attributes']) {
 			$custom_attrs   =   explode(',', $link['custom_attributes']);
 			foreach ($custom_attrs as $custom_attr) {
-				list($key,$value) = explode('|', $custom_attr);
-				if ($key && $value) {
-					$attribs    .=  ' '.$key.'="'.$value.'"';
+				$parts  = explode('|', $custom_attr, 2);
+				$key    = preg_replace('/[^a-zA-Z0-9_\-:]/', '', trim($parts[0]));
+				$value  = isset($parts[1]) ? trim($parts[1]) : '';
+				// Never allow inline event handlers or a second href through custom attributes.
+				if ($key && $value && 0 !== stripos($key, 'on') && 'href' !== strtolower($key)) {
+					$attribs    .=  ' '.$key.'="'.esc_attr($value).'"';
 				}
 			}
 		}
@@ -342,7 +345,7 @@ class UIPro_Elementor_Helper{
 				'class' => trim( $image_class ),
 			];
             if(isset($settings['link_type']) && $settings['link_type'] == 'use_link'){
-                $html .='<a class="uk-display-block tz-img" href='.$settings['link']['url'].'>';
+                $html .='<a class="uk-display-block tz-img" href="'.esc_url($settings['link']['url']).'">';
             }
             if(isset($settings['link_type']) && $settings['link_type'] == 'use_modal'){
                 $html .='<a class="uk-display-block tz-img" href="'. esc_url($image['url']) .'" data-elementor-open-lightbox="yes" >';

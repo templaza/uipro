@@ -69,7 +69,7 @@ if ( $posts_display->have_posts() ) {
         }
 
         $html   .= '<li data-filter="'.trim($cat_filter).'">';
-        $html   .= '<a href="'.$src[0].'" data-fancybox="images" class="uk-transition-toggle" data-caption="'
+        $html   .= '<a href="'.esc_url($src[0]).'" data-fancybox="images" class="uk-transition-toggle" data-caption="'
             .get_the_title().'">';
         $html   .= '<div class="uk-inline uk-dark">';
         $html   .= $img;

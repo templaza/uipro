@@ -3,10 +3,10 @@
 $_is_elementor          = (isset($args['page_builder']) && $args['page_builder'] == 'elementor')?true:false;
 $timeline               = isset($instance['timeline']) ? $instance['timeline'] : array();
 $image_size             = isset($instance['image_size']) ? $instance['image_size'] : '';
-$title_tag              = isset($instance['title_tag']) && $instance['title_tag'] ? $instance['title_tag'] : 'h3';
+$title_tag              = isset($instance['title_tag']) && $instance['title_tag'] ? $instance['title_tag'] : 'h3'; $title_tag = \UIPro_Helper::sanitize_html_tag($title_tag);
 $title_heading_style    = isset($instance['title_heading_style']) && $instance['title_heading_style'] ? 'uk-'.$instance['title_heading_style'] : '';
 $title_margin           = isset($instance['title_margin']) && $instance['title_margin'] ? ' uk-margin-'.$instance['title_margin'].'-bottom' : ' uk-margin-bottom';
-$meta_tag               = isset($instance['meta_tag']) && $instance['meta_tag'] ? $instance['meta_tag'] : 'h5';
+$meta_tag               = isset($instance['meta_tag']) && $instance['meta_tag'] ? $instance['meta_tag'] : 'h5'; $meta_tag = \UIPro_Helper::sanitize_html_tag($meta_tag);
 $meta_heading_style     = isset($instance['meta_heading_style']) && $instance['meta_heading_style'] ? 'uk-'.$instance['meta_heading_style'] : '';
 $meta_margin            = isset($instance['meta_margin']) && $instance['meta_margin'] ? ' uk-margin-'.$instance['meta_margin'].'-bottom' : ' uk-margin-bottom';
 $meta_position          = isset($instance['meta_position']) && $instance['meta_position'] ? $instance['meta_position'] : 'before-title';

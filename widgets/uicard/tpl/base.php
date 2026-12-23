@@ -2,7 +2,7 @@
 
 $_is_elementor  = (isset($args['page_builder']) && $args['page_builder'] == 'elementor')?true:false;
 $title          = isset($instance['title']) ? $instance['title'] : '';
-$title_tag      = isset($instance['title_tag']) ? $instance['title_tag'] : 'h3';
+$title_tag      = isset($instance['title_tag']) ? $instance['title_tag'] : 'h3'; $title_tag = \UIPro_Helper::sanitize_html_tag($title_tag);
 $title_style    = isset($instance['title_heading_style']) && $instance['title_heading_style'] ? ' uk-'. $instance['title_heading_style'] : '';
 $title_style    .=isset($instance['title_heading_margin']) && $instance['title_heading_margin'] ? ($instance['title_heading_margin'] == 'default' ? ' uk-margin' : ' uk-margin-'. $instance['title_heading_margin']) : '';
 $title_position = isset($instance['title_position']) && $instance['title_position'] ? $instance['title_position'] : 'after';
@@ -125,14 +125,14 @@ if($title_position =='left'){
 }
 
 	if ($url && ($url_appear=='button_title' || $url_appear == 'all')) {
-		$title     =  '<'.$title_tag.' class="uk-card-title'.$title_style.'"><a href="'.$url.'"'.$attribs.'>'.$title.'</a></'.$title_tag.'>';
+		$title     =  '<'.$title_tag.' class="uk-card-title'.$title_style.'"><a href="'.esc_url($url).'"'.$attribs.'>'.$title.'</a></'.$title_tag.'>';
 	} else {
 		$title     =  '<'.$title_tag.' class="uk-card-title'.$title_style.'">'.$title.'</'.$title_tag.'>';
 	}
 	$output     =   '<div class="ui-card '.$media_class.' '.$card_cl.' '.$image_transition.' uk-card'. $card_style .' '.$icon_arrow.' '. $card_size . $general_styles['container_cls'] .'"' . $general_styles['animation'] . '>';
 	if ($media && $layout_type == 'image' && ($image_appear == 'top'|| $image_appear == 'thumbnail')) {
         if ($url && ($url_appear=='button_media' || $url_appear == 'all')) {
-            $output     .=  $media ? '<div class="uk-card-media-top ui-media'.$media_margin.' '.$media_class_wrap.'"><a class="tz-img '.$link_class.'" href="'.$url.'"'.$attribs.'>'.$media.$media_overlay.'</a></div>' : '';
+            $output     .=  $media ? '<div class="uk-card-media-top ui-media'.$media_margin.' '.$media_class_wrap.'"><a class="tz-img '.$link_class.'" href="'.esc_url($url).'"'.$attribs.'>'.$media.$media_overlay.'</a></div>' : '';
         } else {
             $output     .=  $media ? '<div class="uk-card-media-top ui-media'.$media_margin.' '.$media_class_wrap.'">'.$media.$media_overlay.'</div>' : '';
         }
@@ -140,7 +140,7 @@ if($title_position =='left'){
 	if ($title_position == 'left') {
         if ($layout_type == 'icon') {
             if ($url && ($url_appear=='button_media' || $url_appear == 'all')) {
-                $output     .=  $media ? '<div class="uk-card-media-left uk-width-auto"><div class="ui-media'.$media_margin.' '.$media_class_wrap.'"><a class="tz-img '.$link_class.'" href="'.$url.'"'.$attribs.'>'.$media.'</a></div></div>' : '';
+                $output     .=  $media ? '<div class="uk-card-media-left uk-width-auto"><div class="ui-media'.$media_margin.' '.$media_class_wrap.'"><a class="tz-img '.$link_class.'" href="'.esc_url($url).'"'.$attribs.'>'.$media.'</a></div></div>' : '';
             } else {
                 $output     .=  $media ? '<div class="uk-card-media-left uk-width-auto"><div class="ui-media'.$media_margin.' '.$media_class_wrap.'">'.$media.'</div></div>' : '';
             }
@@ -150,7 +150,7 @@ if($title_position =='left'){
 	$output     .=  '<div class="uk-card-body '.$content_appear.' '.$image_content. $general_styles['content_cls'] . '">';
     if ($media && $layout_type == 'image' && $image_appear == 'inside') {
         if ($url && ($url_appear=='button_media' || $url_appear == 'all')) {
-            $output     .=  '<div class="uk-card-media-top ui-media'.$media_margin.' '.$media_class_wrap.'"><a class="tz-img '.$link_class.'" href="'.$url.'"'.$attribs.'>'.$media.$media_overlay.'</a></div>';
+            $output     .=  '<div class="uk-card-media-top ui-media'.$media_margin.' '.$media_class_wrap.'"><a class="tz-img '.$link_class.'" href="'.esc_url($url).'"'.$attribs.'>'.$media.$media_overlay.'</a></div>';
         } else {
             $output     .=  '<div class="uk-card-media-top ui-media'.$media_margin.' '.$media_class_wrap.'">'.$media.$media_overlay.'</div>';
         }
@@ -166,7 +166,7 @@ if($title_position =='left'){
 	}
 	if ($layout_type == 'icon' && $title_position != 'left') {
 		if ($url && ($url_appear=='button_media' || $url_appear == 'all')) {
-			$output     .=  $media ? '<div class="ui-media'.$media_margin.' '.$media_class_wrap.'"><a class="tz-img '.$link_class.'" href="'.$url.'"'.$attribs.'>'.$media.'</a></div>' : '';
+			$output     .=  $media ? '<div class="ui-media'.$media_margin.' '.$media_class_wrap.'"><a class="tz-img '.$link_class.'" href="'.esc_url($url).'"'.$attribs.'>'.$media.'</a></div>' : '';
 		} else {
 			$output     .=  $media ? '<div class="ui-media'.$media_margin.' '.$media_class_wrap.'">'.$media.'</div>' : '';
 		}
@@ -190,12 +190,12 @@ if($title_position =='left'){
         $output .=  '<div class="uk-card-media-top uk-position-relative ui-media'.$media_margin.'">'.$media.$icon_on_media.$media_overlay.'</div>';
     }
     if($button_position == '') {
-        $output .= $button_text || $btn_icon ? '<div class="ui-button' . $button_margin . '"><a class="uk-button' . $button_style . $button_shape . $button_size . '" href="' . $url . '"' . $attribs . '>' . $btn_icon_left . $button_text . $btn_icon_right . '</a></div>' : '';
+        $output .= $button_text || $btn_icon ? '<div class="ui-button' . $button_margin . '"><a class="uk-button' . $button_style . $button_shape . $button_size . '" href="' . esc_url($url) . '"' . $attribs . '>' . $btn_icon_left . $button_text . $btn_icon_right . '</a></div>' : '';
     }
     $output     .=  '</div>';
 
     if($button_position == 'after_media'){
-        $output     .=  $button_text || $btn_icon ? '<div class="ui-button'.$button_margin.'"><a class="uk-button'.$button_style.$button_shape.$button_size.'" href="'.$url.'"'.$attribs.'>'.$btn_icon_left . $button_text . $btn_icon_right.'</a></div>' : '';
+        $output     .=  $button_text || $btn_icon ? '<div class="ui-button'.$button_margin.'"><a class="uk-button'.$button_style.$button_shape.$button_size.'" href="'.esc_url($url).'"'.$attribs.'>'.$btn_icon_left . $button_text . $btn_icon_right.'</a></div>' : '';
     }
 	$output     .=  '</div>';
 	echo ent2ncr($output);
