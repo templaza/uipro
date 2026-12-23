@@ -214,7 +214,7 @@ class UIPro{
         $TemplazaFrameworkUpdateChecker->setBranch('master');
 
         //Optional: If you're using a private repository, specify the access token like this:
-//        $TemplazaFrameworkUpdateChecker->setAuthentication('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');
+//        $TemplazaFrameworkUpdateChecker->setAuthentication('YOUR_GITHUB_ACCESS_TOKEN');
         $TemplazaFrameworkUpdateChecker ->clearCachedTranslationUpdates();
     }
 }

@@ -19,8 +19,8 @@ if ( ! class_exists( 'UIPro_El_UIPosts_Ajax' ) ) {
         public function templaza_ui_post_loadmore_ajax_handler(){
 
             // prepare our arguments for the query
-            $query_args     =   json_decode(base64_decode($_POST['query']), true) ;
-            $query_args['paged'] = $_POST['page'] + 1; // we need next page to be loaded
+            $query_args     =   UIPro_Helper::sanitize_ajax_query_args( json_decode( base64_decode( isset($_POST['query']) ? $_POST['query'] : '' ), true ) );
+            $query_args['paged'] = UIPro_Helper::sanitize_ajax_page( isset($_POST['page']) ? $_POST['page'] : 0 ) + 1; // we need next page to be loaded
             $query_args['post_status'] = 'publish';
             $instance   =   json_decode(base64_decode($_POST['settings']), true) ;
             $posts      =   get_posts($query_args);
