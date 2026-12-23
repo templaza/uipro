@@ -53,10 +53,10 @@ if ( ! class_exists( 'UIPro_El_UIGallery' ) ) {
 
         public function templaza_ui_gallery_loadmore_ajax_handler(){
             // prepare our arguments for the query
-            $query_args     =   json_decode(base64_decode($_POST['query']), true) ;
-            $query_args['paged'] = $_POST['page'] + 1; // we need next page to be loaded
+            $query_args     =   UIPro_Helper::sanitize_ajax_query_args( json_decode( base64_decode( isset($_POST['query']) ? $_POST['query'] : '' ), true ) );
+            $query_args['paged'] = UIPro_Helper::sanitize_ajax_page( isset($_POST['page']) ? $_POST['page'] : 0 ) + 1; // we need next page to be loaded
             $query_args['post_status'] = 'publish';
-            $instance   =   json_decode(base64_decode($_POST['settings']), true) ;
+            $instance   =   json_decode(base64_decode( isset($_POST['settings']) ? $_POST['settings'] : '' ), true) ;
             $posts      =   get_posts($query_args);
             $layout         = (isset($instance['layout'] ) && $instance['layout'] ) ? $instance['layout'] : '';
             $color_mode     = (isset($instance['color_mode'] ) && $instance['color_mode'] ) ? ' uk-'. $instance['color_mode'] : '';
@@ -69,7 +69,7 @@ if ( ! class_exists( 'UIPro_El_UIGallery' ) ) {
             $uk_card_body   = $card_size != 'none' ? ' uk-card-body' : '';
 
             //Title
-            $heading_selector = (isset($instance['title_tag']) && $instance['title_tag']) ? $instance['title_tag'] : 'h3';
+            $heading_selector = (isset($instance['title_tag']) && $instance['title_tag']) ? $instance['title_tag'] : 'h3'; $heading_selector = \UIPro_Helper::sanitize_html_tag($heading_selector);
             $title_heading_style    = (isset($instance['title_heading_style']) && $instance['title_heading_style']) ? ' uk-'. $instance['title_heading_style'] : '';
             $title_margin   = (isset($instance['title_margin']) && $instance['title_margin']) ? ' uk-margin-'. $instance['title_margin'] .'-bottom' : ' uk-margin-bottom';
 

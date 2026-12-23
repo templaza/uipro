@@ -147,11 +147,21 @@ class UIAutoComplete extends \Elementor\Base_Data_Control {
 
     public function ui_get_autocomplete_suggest(){
 
+        // This is an editor-only control; restrict it to users who can edit
+        // content so a low-privileged account cannot probe it.
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            wp_send_json_error( '', 403 );
+        }
+
         require_once __DIR__.'/helpers/uiautocomplete_helper.php';
 
-        $source         = $_POST && isset( $_POST['source'] ) ? $_POST['source'] : '';
-        $source_type    = $_POST && isset( $_POST['source_type'] ) ? $_POST['source_type'] : '';
-        $query          = $_POST && isset( $_POST['term'] ) ? $_POST['term'] : '';
+        $source         = $_POST && isset( $_POST['source'] ) ? sanitize_key( $_POST['source'] ) : '';
+        $source_type    = $_POST && isset( $_POST['source_type'] ) ? self::sanitize_source_type( $_POST['source_type'] ) : '';
+        $query          = $_POST && isset( $_POST['term'] ) ? sanitize_text_field( wp_unslash( $_POST['term'] ) ) : '';
+
+        if ( ! $source_type ) {
+            wp_send_json_error( '', 400 );
+        }
 
         $data   = call_user_func_array('UIPro\Elementor\Control\Helper\UIAutoComplete_Helper::'
             . $source_type.'_callback', array($source, $query));
@@ -163,13 +173,36 @@ class UIAutoComplete extends \Elementor\Base_Data_Control {
         die();
     }
 
+    /**
+     * Only a fixed set of source types map to real helper callbacks; never let
+     * the request pick an arbitrary method name.
+     *
+     * @param string $source_type
+     *
+     * @return string Empty string when not allowed.
+     */
+    protected static function sanitize_source_type( $source_type ) {
+        $source_type = sanitize_key( $source_type );
+        $allowed     = array( 'post_type', 'taxonomy' );
+
+        return in_array( $source_type, $allowed, true ) ? $source_type : '';
+    }
+
     public function ui_get_autocomplete_render(){
+
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            wp_send_json_error( '', 403 );
+        }
 
         require_once __DIR__.'/helpers/uiautocomplete_helper.php';
 
-        $source         = $_POST && isset( $_POST['source'] ) ? $_POST['source'] : '';
-        $source_type    = $_POST && isset( $_POST['source_type'] ) ? $_POST['source_type'] : '';
-        $query          = $_POST && isset( $_POST['term'] ) ? $_POST['term'] : '';
+        $source         = $_POST && isset( $_POST['source'] ) ? sanitize_key( $_POST['source'] ) : '';
+        $source_type    = $_POST && isset( $_POST['source_type'] ) ? self::sanitize_source_type( $_POST['source_type'] ) : '';
+        $query          = $_POST && isset( $_POST['term'] ) ? sanitize_text_field( wp_unslash( $_POST['term'] ) ) : '';
+
+        if ( ! $source_type ) {
+            wp_send_json_error( '', 400 );
+        }
 
         $data   = call_user_func_array('UIPro\Elementor\Control\Helper\UIAutoComplete_Helper::'
             .$source_type.'_render', array($source, $query));

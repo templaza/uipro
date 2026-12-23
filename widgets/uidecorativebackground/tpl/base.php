@@ -7,6 +7,9 @@ $second_color          = isset($instance['color2']) && $instance['color2'] ? $in
 $general_styles = \UIPro_Elementor_Helper::get_general_styles($instance);
 $attrs = 'as-animation-background-hello';
 
+// The background animation uses GSAP; load it only where this widget renders.
+wp_enqueue_script('gsap-js');
+
 ?>
 <div class="<?php echo $general_styles['container_cls']; ?>" <?php echo $general_styles['animation']; ?>>
     <?php

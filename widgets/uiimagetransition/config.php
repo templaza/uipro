@@ -47,8 +47,8 @@ if ( ! class_exists( 'UIPro_Config_UIImageTransition' ) ) {
             return array(
                 'uipro-imagetransition' => array(
                     'src'   =>  'hover-effect.umd.js',
-                    'deps'  =>  array('jquery'),
-                    'ver'   => time()
+                    'deps'  =>  array('jquery', 'three-js', 'gsap-js'),
+                    'ver'   =>  '1.1.5'
                 )
             );
         }

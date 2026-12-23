@@ -7,6 +7,95 @@ use UIPro\UIPro;
 class UIPro_Helper{
     protected static $cache = array();
 
+    /**
+     * Harden a query-args array that was supplied by a (possibly
+     * unauthenticated) AJAX request before it is handed to WP_Query / get_posts.
+     *
+     * The front-end "load more" and "filter" handlers rebuild the query from a
+     * base64-encoded payload sent by the browser. Because that payload is fully
+     * attacker-controlled, we must make sure it can only ever surface public,
+     * published content and can never pull back private, draft, pending, future
+     * or password-protected posts.
+     *
+     * @param mixed $args Decoded query args (expected to be an array).
+     *
+     * @return array
+     */
+    public static function sanitize_ajax_query_args( $args ) {
+        if ( ! is_array( $args ) ) {
+            return array();
+        }
+
+        // Never allow the caller to choose the post status: only published,
+        // publicly visible content may be returned from a public endpoint.
+        $args['post_status'] = 'publish';
+
+        // Exclude password-protected posts; their content is not meant to be
+        // disclosed without the password.
+        $args['has_password'] = false;
+
+        // Drop a few keys that let the payload read otherwise hidden content or
+        // run an unbounded query.
+        unset(
+            $args['post_password'],
+            $args['perm'],
+            $args['suppress_filters']
+        );
+
+        // Cap the number of returned items so the endpoint cannot be abused to
+        // dump the whole table in a single request.
+        if ( isset( $args['posts_per_page'] ) ) {
+            $per_page = (int) $args['posts_per_page'];
+            if ( $per_page <= 0 || $per_page > 100 ) {
+                $args['posts_per_page'] = 100;
+            }
+        }
+        if ( isset( $args['numberposts'] ) ) {
+            $number = (int) $args['numberposts'];
+            if ( $number <= 0 || $number > 100 ) {
+                $args['numberposts'] = 100;
+            }
+        }
+
+        return $args;
+    }
+
+    /**
+     * Make a value safe to use as an HTML tag name.
+     *
+     * Widget templates build tags from settings such as "title_tag". Those
+     * settings can also arrive through the public AJAX payloads, so only
+     * the leading run of letters and digits is kept and tags that can run code are refused.
+     * Values some templates use as markers ("lead", "meta") are kept as is.
+     *
+     * @param mixed  $tag
+     * @param string $default
+     *
+     * @return string
+     */
+    public static function sanitize_html_tag( $tag, $default = 'div' ) {
+        $tag = ( is_string( $tag ) && preg_match( '/^[a-zA-Z][a-zA-Z0-9]*/', trim( $tag ), $match ) ) ? strtolower( $match[0] ) : '';
+
+        $blocked = array( 'script', 'style', 'iframe', 'object', 'embed', 'link', 'base', 'form', 'svg', 'math', 'template', 'noscript' );
+
+        if ( '' === $tag || in_array( $tag, $blocked, true ) ) {
+            return $default;
+        }
+
+        return $tag;
+    }
+
+    /**
+     * Sanitize the "page" value used for AJAX pagination.
+     *
+     * @param mixed $page
+     *
+     * @return int
+     */
+    public static function sanitize_ajax_page( $page ) {
+        return max( 0, absint( $page ) );
+    }
+
     public static function get_cat_taxonomy( $term = 'category', $cats = false, $vc = false ) {
         if ( ! $cats ) {
             $cats = array();

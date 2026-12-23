@@ -2,7 +2,7 @@
 
 $_is_elementor  = (isset($args['page_builder']) && $args['page_builder'] == 'elementor')?true:false;
 $title          = isset($instance['title']) ? $instance['title'] : '';
-$title_tag      = isset($instance['title_tag']) ? $instance['title_tag'] : 'h3';
+$title_tag      = isset($instance['title_tag']) ? $instance['title_tag'] : 'h3'; $title_tag = \UIPro_Helper::sanitize_html_tag($title_tag);
 $title_style    = isset($instance['title_heading_style']) && $instance['title_heading_style'] ? ' uk-'. $instance['title_heading_style'] : '';
 $title_style    .=isset($instance['title_heading_margin']) && $instance['title_heading_margin'] ? ($instance['title_heading_margin'] == 'default' ? ' uk-margin' : ' uk-margin-'. $instance['title_heading_margin']) : '';
 $text           = isset($instance['text']) && $instance['text'] ? $instance['text'] : '';
@@ -22,7 +22,7 @@ if($button_style == ' uk-button-custom'){
     $btn_style = 'custom';
 }
 // Meta
-$meta_element   = ( isset( $instance['meta_tag'] ) && $instance['meta_tag'] ) ? $instance['meta_tag'] : 'div';
+$meta_element   = ( isset( $instance['meta_tag'] ) && $instance['meta_tag'] ) ? $instance['meta_tag'] : 'div'; $meta_element = \UIPro_Helper::sanitize_html_tag($meta_element);
 $meta_style_cls = ( isset( $instance['meta_style'] ) && $instance['meta_style'] ) ? $instance['meta_style'] : '';
 
 $meta_style  = ( isset( $instance['meta_style'] ) && $instance['meta_style'] ) ? ' uk-' . $instance['meta_style'] : '';
@@ -149,7 +149,7 @@ if ($title) {
 			}
 
 			$output .= '<div class="el-content uk-panel">';
-			$output .= ( isset($title_link['url']) && $title_link['url'] ) ? '<a class="el-link uk-margin-remove-last-child" href="' . $title_link['url'] . '" ' . $attribs . '>' : '';
+			$output .= ( isset($title_link['url']) && $title_link['url'] ) ? '<a class="el-link uk-margin-remove-last-child" href="' . esc_url($title_link['url']) . '" ' . $attribs . '>' : '';
 			$output .= $text;
 			$output .= ( isset($title_link['url']) && $title_link['url'] ) ? '</a>' : '';
 			$output .= '</div>';
@@ -166,7 +166,7 @@ if ($title) {
 		$output .= '</div>';
 	}
 
-	$output     .=  $button_text ? '<div class="ui-button'.$button_margin.' '.$btn_style.'"><a class="uk-button'.$button_style.$button_shape.$button_size.($button_full_width ? ' uk-width-1-1' : '').'" href="'.$url.'"'.$attribs.'>'.$button_text.'</a></div>' : '';
+	$output     .=  $button_text ? '<div class="ui-button'.$button_margin.' '.$btn_style.'"><a class="uk-button'.$button_style.$button_shape.$button_size.($button_full_width ? ' uk-width-1-1' : '').'" href="'.esc_url($url).'"'.$attribs.'>'.$button_text.'</a></div>' : '';
 
 	$output     .=  '</div>';
 

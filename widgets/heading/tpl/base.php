@@ -179,7 +179,7 @@ if(!empty($instance['title'])) {
     if($instance['sub_heading_position']=='before_title'){
         $html .= $sub_heading;
     }
-    $html .= '<' . $instance['header_size'] . (!$_is_elementor ? $css : '') . ' class="title' . $general
+    $html .= '<' . \UIPro_Helper::sanitize_html_tag($instance['header_size'], 'h3') . (!$_is_elementor ? $css : '') . ' class="title' . $general
         . $title_style.$heading_line_class . '">';
     $html .= '<span class="heading-highlighted-wrapper">';
 
@@ -190,7 +190,7 @@ if(!empty($instance['title'])) {
         $link_class = 'uk-link-heading';
         $link_class.= isset($instance['link']['custom_class'])?$instance['link']['custom_class']:'';
 
-        $html .= '<a class="'.$link_class.'" href="' . $instance['link']['url'] . '"'.$target.$nofollow.$attribs.'>';
+        $html .= '<a class="'.esc_attr($link_class).'" href="' . esc_url($instance['link']['url']) . '"'.$target.$nofollow.$attribs.'>';
     }
 
     $html .= '<span class="heading-plain-text'.$text_background_class.'"'.$text_background_attrib.'>' . $instance['title'] . '</span>';
@@ -208,7 +208,7 @@ if(!empty($instance['title'])) {
     }
 
     $html .= '</span>';
-    $html .= '</' . $instance['header_size'] . '>';
+    $html .= '</' . \UIPro_Helper::sanitize_html_tag($instance['header_size'], 'h3') . '>';
     if($instance['sub_heading_position']=='after_title'){
         $html .= $sub_heading;
     }

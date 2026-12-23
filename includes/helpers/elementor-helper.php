@@ -18,15 +18,38 @@ class UIPro_Elementor_Helper{
         }
         $template_file = self::locate_template( $template_name, $template_path, $default_path );
 
-//        var_dump($template_file); die();
-
-        if ( ! file_exists( $template_file ) ) {
-            _doing_it_wrong( __FUNCTION__, sprintf( '<code>%s</code> does not exist.', $template_file ), '1.0.0' );
+        if ( ! $template_file || ! file_exists( $template_file ) ) {
+            _doing_it_wrong( __FUNCTION__, sprintf( '<code>%s</code> does not exist.', esc_html( $template_name ) ), '1.0.0' );
 
             return;
         }
 
         include $template_file;
+    }
+
+    /**
+     * Sanitize a template name/path fragment coming (possibly) from a request.
+     *
+     * Removes null bytes and any directory-traversal sequences so that a value
+     * supplied through an AJAX payload can never be used to escape the intended
+     * template directory.
+     *
+     * @param string $value
+     *
+     * @return string
+     */
+    protected static function sanitize_template_fragment( $value ) {
+        $value = (string) $value;
+        // Drop null bytes and normalise slashes.
+        $value = str_replace( array( "\0", '\\' ), array( '', '/' ), $value );
+        // Remove any parent-directory traversal segments.
+        $value = preg_replace( '#\.\.+/?#', '', $value );
+        // Collapse duplicate slashes and strip a leading slash so the value
+        // always stays relative.
+        $value = preg_replace( '#/+#', '/', $value );
+        $value = ltrim( $value, '/' );
+
+        return $value;
     }
 
     /**
@@ -37,6 +60,11 @@ class UIPro_Elementor_Helper{
      * @return mixed
      */
     public static function locate_template( $template_name, $template_path = '', $default_path = '' ) {
+
+        // Template name/path may originate from a client-supplied AJAX payload,
+        // so strip any traversal sequences before building a filesystem path.
+        $template_name = self::sanitize_template_fragment( $template_name );
+        $template_path = self::sanitize_template_fragment( $template_path );
 
         // Set default plugin templates path.
         if ( ! $default_path ) {
@@ -54,7 +82,57 @@ class UIPro_Elementor_Helper{
             $template = $child_template_path;
         }
 
-        return apply_filters( 'uipro-elementor/locate-template', $template, $template_name, $template_path, $default_path );
+        $template = apply_filters( 'uipro-elementor/locate-template', $template, $template_name, $template_path, $default_path );
+
+        // Final guard: the resolved template must live inside the plugin widgets
+        // directory (or a theme override of it). Anything that resolves outside
+        // of those trusted roots is rejected to prevent local file inclusion.
+        return self::is_template_allowed( $template ) ? $template : '';
+    }
+
+    /**
+     * Ensure a resolved template path stays within a trusted root directory.
+     *
+     * @param string $template
+     *
+     * @return bool
+     */
+    protected static function is_template_allowed( $template ) {
+        if ( ! $template || ! file_exists( $template ) ) {
+            // Let the caller handle a non-existent (but in-bounds) path; only
+            // block paths we can resolve that fall outside the allowed roots.
+            $real = false;
+        } else {
+            $real = realpath( $template );
+        }
+
+        if ( ! $real ) {
+            // Could not resolve a real path: fall back to a textual check so a
+            // traversal attempt against a missing file is still rejected.
+            $real = wp_normalize_path( $template );
+        } else {
+            $real = wp_normalize_path( $real );
+        }
+
+        $roots = array( UIPRO_WIDGETS_PATH );
+        if ( function_exists( 'get_stylesheet_directory' ) ) {
+            $roots[] = get_stylesheet_directory();
+        }
+        if ( function_exists( 'get_template_directory' ) ) {
+            $roots[] = get_template_directory();
+        }
+
+        foreach ( $roots as $root ) {
+            if ( ! $root ) {
+                continue;
+            }
+            $root = wp_normalize_path( realpath( $root ) ? realpath( $root ) : $root );
+            if ( 0 === strpos( $real, trailingslashit( $root ) ) ) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 	/**
@@ -180,9 +258,12 @@ class UIPro_Elementor_Helper{
 		if (isset($link['custom_attributes']) && $link['custom_attributes']) {
 			$custom_attrs   =   explode(',', $link['custom_attributes']);
 			foreach ($custom_attrs as $custom_attr) {
-				list($key,$value) = explode('|', $custom_attr);
-				if ($key && $value) {
-					$attribs    .=  ' '.$key.'="'.$value.'"';
+				$parts  = explode('|', $custom_attr, 2);
+				$key    = preg_replace('/[^a-zA-Z0-9_\-:]/', '', trim($parts[0]));
+				$value  = isset($parts[1]) ? trim($parts[1]) : '';
+				// Never allow inline event handlers or a second href through custom attributes.
+				if ($key && $value && 0 !== stripos($key, 'on') && 'href' !== strtolower($key)) {
+					$attribs    .=  ' '.$key.'="'.esc_attr($value).'"';
 				}
 			}
 		}
@@ -264,7 +345,7 @@ class UIPro_Elementor_Helper{
 				'class' => trim( $image_class ),
 			];
             if(isset($settings['link_type']) && $settings['link_type'] == 'use_link'){
-                $html .='<a class="uk-display-block tz-img" href='.$settings['link']['url'].'>';
+                $html .='<a class="uk-display-block tz-img" href="'.esc_url($settings['link']['url']).'">';
             }
             if(isset($settings['link_type']) && $settings['link_type'] == 'use_modal'){
                 $html .='<a class="uk-display-block tz-img" href="'. esc_url($image['url']) .'" data-elementor-open-lightbox="yes" >';

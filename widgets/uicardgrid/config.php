@@ -40,7 +40,7 @@ if ( ! class_exists( 'UIPro_Config_UICardGrid' ) ) {
             return array(
                 'templaza-uicardgrid-style' => array(
                     'src'   =>  'style.css',
-                    'ver'   =>  time(),
+                    'ver'   =>  '1.1.5',
                 )
             );
         }

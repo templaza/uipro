@@ -52,12 +52,12 @@ if ($link && $icon && isset($icon['value'])) {
                     </textPath>
                 </text>                
             </svg>';
-            $output .= '<a class="uk-position-center ui-lightbox uk-inline uk-border-pill uk-height-small uk-width-small' . $ripple_effect . $ripple_effect_hover . '" data-elementor-open-lightbox="no" href="' . $link . '"' . $caption . ' data-attrs="' . $data_attrs . '"><span class="uk-flex-inline uk-flex-middle uk-flex-center">' . $lightbox_icon . '</span></a>';
+            $output .= '<a class="uk-position-center ui-lightbox uk-inline uk-border-pill uk-height-small uk-width-small' . $ripple_effect . $ripple_effect_hover . '" data-elementor-open-lightbox="no" href="' . esc_url($link) . '"' . $caption . ' data-attrs="' . $data_attrs . '"><span class="uk-flex-inline uk-flex-middle uk-flex-center">' . $lightbox_icon . '</span></a>';
         }else{
-            $output .= '<a class="ui-title-lightbox" data-elementor-open-lightbox="no" href="' . $link . '"' . $caption . ' data-attrs="' . $data_attrs . '"><span class="uk-flex-inline icon uk-flex-middle uk-flex-center uk-inline uk-border-pill uk-height-small uk-width-small ' . $ripple_effect . $ripple_effect_hover .'">' . $lightbox_icon . '</span>' . $title . '</a>';
+            $output .= '<a class="ui-title-lightbox" data-elementor-open-lightbox="no" href="' . esc_url($link) . '"' . $caption . ' data-attrs="' . $data_attrs . '"><span class="uk-flex-inline icon uk-flex-middle uk-flex-center uk-inline uk-border-pill uk-height-small uk-width-small ' . $ripple_effect . $ripple_effect_hover .'">' . $lightbox_icon . '</span>' . $title . '</a>';
         }
     }else {
-        $output .= '<a class="ui-lightbox uk-inline uk-border-pill uk-height-small uk-width-small' . $ripple_effect . $ripple_effect_hover. '" data-elementor-open-lightbox="no" href="' . $link . '"' . $caption . ' data-attrs="' . $data_attrs . '"><span class="uk-flex-inline uk-flex-middle uk-flex-center">' . $lightbox_icon . '</span></a>';
+        $output .= '<a class="ui-lightbox uk-inline uk-border-pill uk-height-small uk-width-small' . $ripple_effect . $ripple_effect_hover. '" data-elementor-open-lightbox="no" href="' . esc_url($link) . '"' . $caption . ' data-attrs="' . $data_attrs . '"><span class="uk-flex-inline uk-flex-middle uk-flex-center">' . $lightbox_icon . '</span></a>';
     }
 	$output         .=  '</div>';
 	$output         .=  '</div>';

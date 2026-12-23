@@ -75,7 +75,7 @@ if (count($uicardgrids)) {
             $media = '<img  class="uk-transition-opaque uk-width-1-1 uk-transition-'.$image_transition.'" src="'.$image_src.'" alt="'.$title.'" />';
 
             if ($link['url']) {
-                $output     .=  '<div class="uk-card-media-top ui-media'.$media_margin.' '.$media_class_wrap.'"><a class="tz-img '.$link_class.'" href="'.$link['url'].'">'.$media.$media_overlay.'</a></div>';
+                $output     .=  '<div class="uk-card-media-top ui-media'.$media_margin.' '.$media_class_wrap.'"><a class="tz-img '.$link_class.'" href="'.esc_url($link['url']).'">'.$media.$media_overlay.'</a></div>';
             } else {
                 $output     .=  '<div class="uk-card-media-top ui-media'.$media_margin.' '.$media_class_wrap.'">'.$media.$media_overlay.'</div>';
             }

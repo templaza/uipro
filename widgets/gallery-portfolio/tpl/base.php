@@ -63,7 +63,7 @@ if ( $posts_display->have_posts() ) {
         }
 
         $html   .= '<li data-filter="'.trim($cat_filter).'">';
-        $html   .= '<a href="'.$src[0].'" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="'
+        $html   .= '<a href="'.esc_url($src[0]).'" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="'
             .$album_id.'" data-elementor-lightbox-title="'.esc_attr(get_the_title()).'" class="uk-transition-toggle" data-caption="'
             .get_the_title().'">';
         $html   .= '<div class="uk-inline uk-dark">';

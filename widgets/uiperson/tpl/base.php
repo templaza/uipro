@@ -2,7 +2,7 @@
 
 $_is_elementor  = (isset($args['page_builder']) && $args['page_builder'] == 'elementor')?true:false;
 $name          = isset($instance['name']) ? $instance['name'] : '';
-$name_tag      = isset($instance['name_tag']) ? $instance['name_tag'] : 'h3';
+$name_tag      = isset($instance['name_tag']) ? $instance['name_tag'] : 'h3'; $name_tag = \UIPro_Helper::sanitize_html_tag($name_tag);
 $name_style    = isset($instance['name_heading_style']) && $instance['name_heading_style'] ? ' uk-'. $instance['name_heading_style'] : '';
 $name_style    .=isset($instance['name_heading_margin']) && $instance['name_heading_margin'] ? ($instance['name_heading_margin'] == 'default' ? ' uk-margin' : ' uk-margin-'. $instance['name_heading_margin']) : '';
 $name_position = isset($instance['name_position']) && $instance['name_position'] ? $instance['name_position'] : 'after';
@@ -12,7 +12,7 @@ $social_items   = isset($instance['social_items']) ? $instance['social_items'] :
 
 //Designation
 $designation          = isset($instance['designation']) ? $instance['designation'] : '';
-$designation_tag      = isset($instance['designation_tag']) ? $instance['designation_tag'] : 'meta';
+$designation_tag      = isset($instance['designation_tag']) ? $instance['designation_tag'] : 'meta'; $designation_tag = \UIPro_Helper::sanitize_html_tag($designation_tag);
 $designation_style    = isset($instance['designation_margin']) && $instance['designation_margin'] ? ($instance['designation_margin'] == 'default' ? ' uk-margin' : ' uk-margin-'. $instance['designation_margin']) : '';
 if ($designation_tag == 'lead' || $designation_tag == 'meta') {
 	$designation_style  .=  ' uk-text-'.$designation_tag;
@@ -21,7 +21,7 @@ if ($designation_tag == 'lead' || $designation_tag == 'meta') {
 
 //Designation
 $email          = isset($instance['email']) ? $instance['email'] : '';
-$email_tag      = isset($instance['email_tag']) ? $instance['email_tag'] : 'meta';
+$email_tag      = isset($instance['email_tag']) ? $instance['email_tag'] : 'meta'; $email_tag = \UIPro_Helper::sanitize_html_tag($email_tag);
 $email_style    = isset($instance['email_margin']) && $instance['email_margin'] ? ($instance['email_margin'] == 'default' ? ' uk-margin' : ' uk-margin-'. $instance['email_margin']) : '';
 if ($email_tag == 'lead' || $email_tag == 'meta') {
 	$email_style  .=  ' uk-text-'.$email_tag;
@@ -59,7 +59,7 @@ if (count($social_items)) {
 		$link           =   ( isset( $item['link'] ) && $item['link'] ) ? $item['link'] : array();
 		$attribs        =   \UIPro_Elementor_Helper::get_link_attribs($link);
 		if ($social_icon) {
-			$social_content     .=  '<li class="uk-padding-remove"><a href="'.$link['url'].'" class="uk-icon-link"'.$attribs.'><span class="uk-icon" data-uk-icon="icon: ' . $item['social_icon'] . '"></span></a></li>';
+			$social_content     .=  '<li class="uk-padding-remove"><a href="'.esc_url($link['url']).'" class="uk-icon-link"'.$attribs.'><span class="uk-icon" data-uk-icon="icon: ' . $item['social_icon'] . '"></span></a></li>';
 		}
 	}
 	$social_content .=  '</ul>';

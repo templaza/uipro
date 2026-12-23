@@ -2,7 +2,7 @@
 
 $_is_elementor  = (isset($args['page_builder']) && $args['page_builder'] == 'elementor')?true:false;
 $title          = isset($instance['title']) ? $instance['title'] : '';
-$title_tag      = isset($instance['title_tag']) ? $instance['title_tag'] : 'h3';
+$title_tag      = isset($instance['title_tag']) ? $instance['title_tag'] : 'h3'; $title_tag = \UIPro_Helper::sanitize_html_tag($title_tag);
 $title_style    = isset($instance['title_heading_style']) && $instance['title_heading_style'] ? ' uk-'. $instance['title_heading_style'] : '';
 $title_style    .=isset($instance['title_heading_margin']) && $instance['title_heading_margin'] ? ($instance['title_heading_margin'] == 'default' ? ' uk-margin' : ' uk-margin-'. $instance['title_heading_margin']) : '';
 $title_position = isset($instance['title_position']) && $instance['title_position'] ? $instance['title_position'] : 'after';
@@ -113,7 +113,7 @@ if ($btn_icon) {
 
 if ($title) {
 	if ($url && ($url_appear=='button_title' || $url_appear == 'all')) {
-		$title     =  '<div class="'.($title_desktop_width != 'custom' ? ' uk-width-1-1 '. $title_desktop_width.'@s' : '').'"><'.$title_tag.' class="uk-card-title'.$title_style. ' "><a href="'.$url.'"'.$attribs.'>'.$title.'</a></'.$title_tag.'>
+		$title     =  '<div class="'.($title_desktop_width != 'custom' ? ' uk-width-1-1 '. $title_desktop_width.'@s' : '').'"><'.$title_tag.' class="uk-card-title'.$title_style. ' "><a href="'.esc_url($url).'"'.$attribs.'>'.$title.'</a></'.$title_tag.'>
         <div class="ui-card-text">'.$text.' </div>
         </div>';
 	} else {
@@ -124,7 +124,7 @@ if ($title) {
 	$output     =   '<div class="ui-card '.$media_class.' uk-card'. $card_style .' '.$icon_arrow.' '. $card_size . $general_styles['container_cls'] .'"' . $general_styles['animation'] . '>';
 	if ($media && $layout_type == 'image' && ($image_appear == 'top'|| $image_appear == 'thumbnail')) {
         if ($url && ($url_appear=='button_media' || $url_appear == 'all')) {
-            $output     .=  $media ? '<div class="uk-card-media-top ui-media'.$media_margin.'"><a href="'.$url.'"'.$attribs.'>'.$media.'</a></div>' : '';
+            $output     .=  $media ? '<div class="uk-card-media-top ui-media'.$media_margin.'"><a href="'.esc_url($url).'"'.$attribs.'>'.$media.'</a></div>' : '';
         } else {
             $output     .=  $media ? '<div class="uk-card-media-top ui-media'.$media_margin.'">'.$media.'</div>' : '';
         }
@@ -139,12 +139,12 @@ if ($title) {
     $output         .=  $title;
 
     if($button_position == '') {
-        $output .= $button_text || $btn_icon ? '<div class="ui-button' . $button_margin . ($button_desktop_width != 'custom' ? ' '. $button_desktop_width.'@s' : '').'"><a class="uk-button' . $button_style . $button_shape . $button_size . '" href="' . $url . '"' . $attribs . '>' . $btn_icon_left . $button_text . $btn_icon_right . '</a></div>' : '';
+        $output .= $button_text || $btn_icon ? '<div class="ui-button' . $button_margin . ($button_desktop_width != 'custom' ? ' '. $button_desktop_width.'@s' : '').'"><a class="uk-button' . $button_style . $button_shape . $button_size . '" href="' . esc_url($url) . '"' . $attribs . '>' . $btn_icon_left . $button_text . $btn_icon_right . '</a></div>' : '';
     }
 
     if ($layout_type == 'icon' || ($layout_type == 'image' && $image_appear == 'inside')) {
         if ($url && ($url_appear=='button_media' || $url_appear == 'all')) {
-            $output     .=  $media ? '<div class="ui-media-wrap '.($image_desktop_width != 'custom' ? ' uk-width-1-2 '. $image_desktop_width.'@s' : '').'"><div class="ui-media uk-overflow-hidden"><a href="'.$url.'"'.$attribs.'>'.$media.'</a></div></div>' : '';
+            $output     .=  $media ? '<div class="ui-media-wrap '.($image_desktop_width != 'custom' ? ' uk-width-1-2 '. $image_desktop_width.'@s' : '').'"><div class="ui-media uk-overflow-hidden"><a href="'.esc_url($url).'"'.$attribs.'>'.$media.'</a></div></div>' : '';
         } else {
             $output     .=  $media ? '<div class="ui-media-wrap '.($image_desktop_width != 'custom' ? ' uk-width-1-2 '. $image_desktop_width.'@s' : '').'"><div class="ui-media uk-overflow-hidden">'.$media.'</div></div>' : '';
         }
@@ -154,7 +154,7 @@ if ($title) {
 		$output .=  '<div class="uk-card-media-top uk-position-relative ui-media'.$media_margin.'">'.$media.$icon_on_media.'</div>';
 	}
     if($button_position == 'after_media'){
-        $output     .=  $button_text || $btn_icon ? '<div class="ui-button'.$button_margin.' '.($button_desktop_width != 'custom' ? ' '. $button_desktop_width.'@s' : '').'"><a class="uk-button'.$button_style.$button_shape.$button_size.'" href="'.$url.'"'.$attribs.'>'.$btn_icon_left . $button_text . $btn_icon_right.'</a></div>' : '';
+        $output     .=  $button_text || $btn_icon ? '<div class="ui-button'.$button_margin.' '.($button_desktop_width != 'custom' ? ' '. $button_desktop_width.'@s' : '').'"><a class="uk-button'.$button_style.$button_shape.$button_size.'" href="'.esc_url($url).'"'.$attribs.'>'.$btn_icon_left . $button_text . $btn_icon_right.'</a></div>' : '';
     }
 	$output     .=  '</div>';
 	$output     .=  '</div>';

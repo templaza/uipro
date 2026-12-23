@@ -129,7 +129,7 @@ if (count($uiaccordions)) {
 			$output .= '</div>';
 		}
 
-		$output .= ( $title_link['url'] ) ? '<div class="' . $btn_margin_top . '"><a class="' . $button_style_cls . '" href="' . $title_link['url'] . '"' . $attribs . $render_linkscroll . '>' . $button_title . '</a></div>' : '';
+		$output .= ( $title_link['url'] ) ? '<div class="' . $btn_margin_top . '"><a class="' . $button_style_cls . '" href="' . esc_url($title_link['url']) . '"' . $attribs . $render_linkscroll . '>' . $button_title . '</a></div>' : '';
 
 		if ( $positions == 'bottom' && $image_src ) {
 //			$output .= '<img class="tz-image' . $image_styles . $image_margin_top . '" src="' . $image_src . '" ' . $alt_text_init . '>';

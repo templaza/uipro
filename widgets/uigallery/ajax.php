@@ -25,7 +25,7 @@ if ( ! class_exists( 'UIPro_El_UIGallery_Ajax' ) ) {
             if ( count($gallery) % $limit ) {
                 $max_num_pages++;
             }
-            $paged          = $_POST['page'] + 1; // we need next page to be loaded
+            $paged          = UIPro_Helper::sanitize_ajax_page( isset($_POST['page']) ? $_POST['page'] : 0 ) + 1; // we need next page to be loaded
             $gallery        = array_slice($gallery, ($paged-1)*$limit, $limit);
             $output         =   '';
             foreach ($gallery as $item) {

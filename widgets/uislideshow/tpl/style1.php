@@ -384,7 +384,7 @@ if ( empty( $overlay_transition ) && $use_button_parallax ) {
 
 // New style options.
 
-$heading_selector = ( isset( $instance['heading_selector'] ) && $instance['heading_selector'] ) ? $instance['heading_selector'] : 'h3';
+$heading_selector = ( isset( $instance['heading_selector'] ) && $instance['heading_selector'] ) ? $instance['heading_selector'] : 'h3'; $heading_selector = \UIPro_Helper::sanitize_html_tag($heading_selector);
 $heading_style    = ( isset( $instance['heading_style'] ) && $instance['heading_style'] ) ? ' uk-' . $instance['heading_style'] : '';
 $heading_style   .= ( isset( $instance['title_color'] ) && $instance['title_color'] ) ? ' uk-text-' . $instance['title_color'] : '';
 $heading_style   .= ( isset( $instance['title_text_transform'] ) && $instance['title_text_transform'] ) ? ' uk-text-' . $instance['title_text_transform'] : '';
@@ -395,7 +395,7 @@ $content_style  = ( isset( $instance['content_style'] ) && $instance['content_st
 $content_style .= ( isset( $instance['content_text_transform'] ) && $instance['content_text_transform'] ) ? ' uk-text-' . $instance['content_text_transform'] : '';
 $content_style .= ( isset( $instance['content_margin_top'] ) && $instance['content_margin_top'] ) ? ' uk-margin-' . $instance['content_margin_top'] . '-top' : ' uk-margin-top';
 
-$meta_element   = ( isset( $instance['meta_element'] ) && $instance['meta_element'] ) ? $instance['meta_element'] : 'div';
+$meta_element   = ( isset( $instance['meta_element'] ) && $instance['meta_element'] ) ? $instance['meta_element'] : 'div'; $meta_element = \UIPro_Helper::sanitize_html_tag($meta_element);
 $meta_style_cls = ( isset( $instance['meta_style'] ) && $instance['meta_style'] ) ? $instance['meta_style'] : '';
 
 $meta_style  = ( isset( $instance['meta_style'] ) && $instance['meta_style'] ) ? ' uk-' . $instance['meta_style'] : '';
@@ -540,7 +540,7 @@ if ( isset( $instance['uislideshow_items'] ) && count( (array) $instance['uislid
 		if ( ! empty( $button_title ) && isset($button_link['url']) && $button_link['url']) {
 			$button_attribs    =   \UIPro_Elementor_Helper::get_link_attribs($button_link);
 			$output .= '<div class="' . $btn_margin_top . '">';
-			$output .= '<a class="' . $button_style_cls . $button_shape . '" href="' . $button_link['url'] . '"' . ( $button_attribs ? $button_attribs : $attribs ) . $render_linkscroll . $button_transition . '>' . $button_title . '</a>';
+			$output .= '<a class="' . $button_style_cls . $button_shape . '" href="' . esc_url($button_link['url']) . '"' . ( $button_attribs ? $button_attribs : $attribs ) . $render_linkscroll . $button_transition . '>' . $button_title . '</a>';
 			$output .= '</div>';
 		}
 

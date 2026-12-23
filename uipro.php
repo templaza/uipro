@@ -63,8 +63,21 @@ class UIPro{
     public function ui_load_plugin_textdomain() {
         load_plugin_textdomain( 'uipro', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
         wp_enqueue_style( 'uipro-style', plugins_url( '/assets/css/style.css', __FILE__ ));
-        wp_enqueue_script( 'three-js', plugins_url( '/assets/vendor/three/three.min.js', __FILE__ ), array(), '1.1.4', true );
-        wp_enqueue_script( 'gsap-js', plugins_url( '/assets/vendor/gsap/gsap.min.js', __FILE__ ), array(), '1.1.4', true );
+        // Register the animation libraries only; the widgets that need them
+        // list them as dependencies, so pages without those widgets no longer
+        // download three.js and GSAP.
+        if ( ! wp_script_is( 'three-js', 'registered' ) ) {
+            wp_register_script( 'three-js', plugins_url( '/assets/vendor/three/three.min.js', __FILE__ ), array(), '1.1.4', true );
+        }
+        if ( ! wp_script_is( 'gsap-js', 'registered' ) ) {
+            wp_register_script( 'gsap-js', plugins_url( '/assets/vendor/gsap/gsap.min.js', __FILE__ ), array(), '1.1.4', true );
+        }
+        // Sites that relied on the libraries being present on every page can
+        // restore the old behaviour with this filter.
+        if ( apply_filters( 'uipro/enqueue_animation_libraries_globally', false ) ) {
+            wp_enqueue_script( 'three-js' );
+            wp_enqueue_script( 'gsap-js' );
+        }
     }
     function uipro_elementor($element, $args){
         $element->start_controls_section(
@@ -214,7 +227,7 @@ class UIPro{
         $TemplazaFrameworkUpdateChecker->setBranch('master');
 
         //Optional: If you're using a private repository, specify the access token like this:
-//        $TemplazaFrameworkUpdateChecker->setAuthentication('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');
+//        $TemplazaFrameworkUpdateChecker->setAuthentication('YOUR_GITHUB_ACCESS_TOKEN');
         $TemplazaFrameworkUpdateChecker ->clearCachedTranslationUpdates();
     }
 }

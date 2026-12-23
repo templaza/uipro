@@ -47,6 +47,7 @@ if ( ! class_exists( 'UIPro_Config_UIAccordionSlider' ) ) {
             return array(
                 'uiaccordionslider-script' => array(
                     'src'   =>  'uiaccordionslider-script.js',
+                    'deps'  =>  array('jquery', 'gsap-js'),
                     'ver'   =>  '1.1.4',
                 )
             );

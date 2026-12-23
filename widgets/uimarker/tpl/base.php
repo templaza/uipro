@@ -12,7 +12,7 @@ $card               = ( isset( $instance['card_styles'] ) && $instance['card_sty
 $card_size          = ( isset( $instance['card_size'] ) && $instance['card_size'] ) ? ' ' . $instance['card_size'] : '';
 
 $meta_alignment = ( isset( $instance['meta_alignment'] ) && $instance['meta_alignment'] ) ? $instance['meta_alignment'] : '';
-$meta_element   = ( isset( $instance['meta_element'] ) && $instance['meta_element'] ) ? $instance['meta_element'] : 'div';
+$meta_element   = ( isset( $instance['meta_element'] ) && $instance['meta_element'] ) ? $instance['meta_element'] : 'div'; $meta_element = \UIPro_Helper::sanitize_html_tag($meta_element);
 $meta_style_cls = ( isset( $instance['meta_style'] ) && $instance['meta_style'] ) ? $instance['meta_style'] : '';
 
 $meta_style  = ( isset( $instance['meta_style'] ) && $instance['meta_style'] ) ? ' uk-' . $instance['meta_style'] : '';
@@ -21,7 +21,7 @@ $meta_style .= ( isset( $instance['meta_text_transform'] ) && $instance['meta_te
 $meta_style .= ( isset( $instance['meta_margin_top'] ) && $instance['meta_margin_top'] ) ? ' uk-margin-' . $instance['meta_margin_top'] . '-top' : ' uk-margin-top';
 
 //Title style
-$heading_selector = ( isset( $instance['heading_selector'] ) && $instance['heading_selector'] ) ? $instance['heading_selector'] : 'h3';
+$heading_selector = ( isset( $instance['heading_selector'] ) && $instance['heading_selector'] ) ? $instance['heading_selector'] : 'h3'; $heading_selector = \UIPro_Helper::sanitize_html_tag($heading_selector);
 $heading_style    = ( isset( $instance['heading_style'] ) && $instance['heading_style'] ) ? ' uk-' . $instance['heading_style'] : '';
 $heading_style   .= ( isset( $instance['title_color'] ) && $instance['title_color'] ) ? ' uk-text-' . $instance['title_color'] : '';
 $heading_style   .= ( isset( $instance['title_text_transform'] ) && $instance['title_text_transform'] ) ? ' uk-text-' . $instance['title_text_transform'] : '';
@@ -118,7 +118,7 @@ if (count($uimarker_items)) {
 			$output .= '<' . $heading_selector . ' class="ui-title uk-margin-remove-bottom' . $heading_style . $heading_style_cls_init . $title_decoration . '">';
 			$output .= ( $title_decoration == ' uk-heading-line' ) ? '<span>' : '';
 			if ( $link_title && $title_link['url'] ) {
-				$output .= '<a' . $link_title_hover . ' href="' . $title_link['url'] . '"' . $attribs . '>';
+				$output .= '<a' . $link_title_hover . ' href="' . esc_url($title_link['url']) . '"' . $attribs . '>';
 			}
 			$output .= $marker_title;
 			if ( $link_title && $title_link['url'] ) {
@@ -159,7 +159,7 @@ if (count($uimarker_items)) {
                 $btn_title = $button_title.$btn_icon;
             }
 			$output .= '<div class="' . $btn_margin_top . '">';
-			$output .= '<a class="' . $button_style_cls . '" href="' . $title_link['url'] . '"' . $attribs . '>' . $btn_title . '</a>';
+			$output .= '<a class="' . $button_style_cls . '" href="' . esc_url($title_link['url']) . '"' . $attribs . '>' . $btn_title . '</a>';
 			$output .= '</div>';
 		}
 
